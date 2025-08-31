@@ -1,9 +1,8 @@
 import './Form.css'
 import { useEffect, useState } from 'react';
 
-function Form() {
+function Form({user_type, Set_user_type}) {
   // Do formularza
-  let [user_type, Set_user_type] = useState("")
   let [region, Set_region] = useState("")
   let [way_to_tell_cost, Set_way_to_tell_cost] = useState("")
   let [resident_number, Set_resident_number] = useState("")
@@ -184,7 +183,7 @@ function Form() {
 
   // zwracanie pełnego formularza
   return (
-    <div className="App">
+    <div id="form">
     <table>
       <tr>
         <td>Typ użytkownika:</td>
