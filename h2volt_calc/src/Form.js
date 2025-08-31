@@ -117,7 +117,7 @@ function Form({
           (<tr>
             <td>Kwota brutto z rachunku w wybranym okresie</td>
             <td>
-              <input type='number'onChange={(e)=>{Set_cost_brutto(e.target.value)}}/>
+              <input type='number' onChange={(e)=>{Set_cost_brutto(e.target.value)}}/>
             </td>
           </tr>)
           ])
