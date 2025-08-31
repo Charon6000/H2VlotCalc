@@ -2,6 +2,7 @@ import './Form.css'
 import { useEffect, useState } from 'react';
 
 function Form() {
+  // Do formularza
   let [user_type, Set_user_type] = useState("")
   let [region, Set_region] = useState("")
   let [way_to_tell_cost, Set_way_to_tell_cost] = useState("")
@@ -17,11 +18,13 @@ function Form() {
   let [bmodify, Set_bmodify] = useState("")
   let [panels_count, Set_panels_count] = useState("")
   let [inwerter_type, Set_inwerter_type] = useState("")
+
+  // Do rozszerzania kontekstu
   let [cost_type_context, Set_cost_type_context] = useState("")
   let [roof_placement_context, Set_roof_placement_context] = useState("")
   let [modify_context, Set_modify_context] = useState("")
 
-
+// listy żeby szybciej wyświetlać i może potem podłączyć do bazy danych czy coś
   let region_list = [
             "Dolnośląskie",
             "Kujawsko-pomorskie",
@@ -79,6 +82,7 @@ function Form() {
       "10,0 kW 3-fazowy"
     ]
 
+  // rozszerzanie kontekstów zależnie od tego co zostało wybrane
   useEffect(()=>{
     Set_cost_type_context("")
     if(way_to_tell_cost === "Liczba mieszkańców budynku")
@@ -178,6 +182,7 @@ function Form() {
     }
   }, [bmodify])
 
+  // zwracanie pełnego formularza
   return (
     <div className="App">
     <table>
