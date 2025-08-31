@@ -5,26 +5,26 @@ import Form from './Form';
 import Calc from './Calc';
 import NavBar from './NavBar';
 import reportWebVitals from './reportWebVitals';
+import { useState } from 'react';
 
-const navbar = ReactDOM.createRoot(document.getElementById('navbar'));
-navbar.render(
-  <React.StrictMode>
-    <NavBar/>
-  </React.StrictMode>
-);
+function App()
+{
+  let [user_type, Set_user_type] = useState("")
 
-const form = ReactDOM.createRoot(document.getElementById('form'));
-form.render(
-  <React.StrictMode>
-    <Form/>
-  </React.StrictMode>
-);
+  return (
+    <>
+      <NavBar/>
+      <Form user_type={user_type} Set_user_type={Set_user_type}/>
+      <Calc userType={user_type}/>
+    </>
+  )
+}
 
-const calc = ReactDOM.createRoot(document.getElementById('calc'));
-calc.render(
+const root = ReactDOM.createRoot(document.getElementById('root'))
+root.render(
   <React.StrictMode>
-  <Calc/>
+  <App/>
   </React.StrictMode>
-);
+)
 
 reportWebVitals();

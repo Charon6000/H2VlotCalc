@@ -22,7 +22,6 @@ body {
   position: absolute;
   margin-right: 50%;
   overflow-y: scroll;
-  direction: rtl;
   padding: 1rem;
   border: 1px solid #e5e7eb;
   border-radius: 0.75rem;
@@ -64,4 +63,11 @@ body {
   border: 1px solid #e5e7eb;
   border-radius: 0.75rem;
   padding: 1rem;
+}
+
+table{
+  text-align: center;
+  float: center;
+  margin-right: 30%;
+  margin-left: 30%;
 }

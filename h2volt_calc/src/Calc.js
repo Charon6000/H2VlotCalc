@@ -1,13 +1,13 @@
 import './NavBar.css'
-function NavBar() {
+function NavBar({userType}) {
   return (
-    <div className='navMenu'>
+    <div id='calc'>
         <p>Tu bedzie kalkulator</p>
         <p>Tu bedzie kalkulator</p>
         <p>Tu bedzie kalkulator</p>
         <p>Tu bedzie kalkulator</p>
         <p>Tu bedzie kalkulator</p>
-        <p>Tu bedzie kalkulator</p>
+        <p>{userType}</p>
     </div>
   );
 }
