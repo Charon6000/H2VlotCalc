@@ -1,5 +1,5 @@
 import './NavBar.css'
-function NavBar() {
+function NavBar({cosiek}) {
   return (
     <div className='navMenu'>
         <p>Tu bedzie kalkulator</p>
