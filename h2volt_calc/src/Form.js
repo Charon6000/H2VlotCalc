@@ -11,6 +11,7 @@ function Form({user_type, Set_user_type}) {
   let [cost_brutto, Set_cost_brutto] = useState("")
   let [surface_area, Set_surface_area] = useState("")
   let [panels_orientation, Set_panels_orientation] = useState("")
+  let [roof_type, Set_roof_type] = useState("")
   let [roof_placement, Set_roof_placement] = useState("")
   let [roof_angle, Set_roof_angle] = useState("")
   let [panel_name, Set_panel_name] = useState("")
@@ -144,7 +145,7 @@ function Form({user_type, Set_user_type}) {
           (<tr>
               <td>Rodzaj pokrycia dachu</td>
                 <td>
-                  <select id='roof_placement' onChange={(e)=>{Set_roof_placement(e.target.value)}}>
+                  <select id='roof_type' onChange={(e)=>{Set_roof_type(e.target.value)}}>
                     <option value={""}></option>
                     {
                     roof_type_list.map((rt, i) => (<option key={i} value={rt}>{rt}</option>))
