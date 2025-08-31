@@ -10,12 +10,64 @@ import { useState } from 'react';
 function App()
 {
   let [user_type, Set_user_type] = useState("")
+  let [region, Set_region] = useState("")
+  let [way_to_tell_cost, Set_way_to_tell_cost] = useState("")
+  let [resident_number, Set_resident_number] = useState("")
+  let [period, Set_period] = useState("")
+  let [consumption, Set_consumption] = useState("")
+  let [cost_brutto, Set_cost_brutto] = useState("")
+  let [surface_area, Set_surface_area] = useState("")
+  let [panels_orientation, Set_panels_orientation] = useState("")
+  let [roof_type, Set_roof_type] = useState("")
+  let [roof_placement, Set_roof_placement] = useState("")
+  let [roof_angle, Set_roof_angle] = useState("")
+  let [panel_name, Set_panel_name] = useState("")
+  let [bmodify, Set_bmodify] = useState("")
+  let [panels_count, Set_panels_count] = useState("")
+  let [inwerter_type, Set_inwerter_type] = useState("")
 
   return (
     <>
       <NavBar/>
-      <Form user_type={user_type} Set_user_type={Set_user_type}/>
-      <Calc userType={user_type}/>
+      <Form 
+      way_to_tell_cost={way_to_tell_cost} 
+      roof_placement={roof_placement}
+      bmodify={bmodify}
+      Set_user_type={Set_user_type}
+      Set_region={Set_region}
+      Set_way_to_tell_cost={Set_way_to_tell_cost}
+      Set_resident_number={Set_resident_number}
+      Set_period={Set_period}
+      Set_consumption={Set_consumption}
+      Set_cost_brutto={Set_cost_brutto}
+      Set_surface_area={Set_surface_area}
+      Set_panels_orientation={Set_panels_orientation}
+      Set_roof_type={Set_roof_type}
+      Set_roof_placement={Set_roof_placement}
+      Set_roof_angle={Set_roof_angle}
+      Set_panel_name={Set_panel_name}
+      Set_bmodify={Set_bmodify}
+      Set_panels_count={Set_panels_count}
+      Set_inwerter_type={Set_inwerter_type}
+      />
+      <Calc
+      user_type={user_type}
+      region={region}
+      way_to_tell_cost={way_to_tell_cost}
+      resident_number={resident_number}
+      period={period}
+      consumption={consumption}
+      cost_brutto={cost_brutto}
+      surface_area={surface_area}
+      panels_orientation={panels_orientation}
+      roof_type={roof_type}
+      roof_placement={roof_placement}
+      roof_angle={roof_angle}
+      panel_name={panel_name}
+      bmodify={bmodify}
+      panels_count={panels_count}
+      inwerter_type={inwerter_type}
+      />
     </>
   )
 }

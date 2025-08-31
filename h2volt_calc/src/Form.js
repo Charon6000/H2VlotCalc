@@ -1,24 +1,25 @@
 import './Form.css'
 import { useEffect, useState } from 'react';
 
-function Form({user_type, Set_user_type}) {
-  // Do formularza
-  let [region, Set_region] = useState("")
-  let [way_to_tell_cost, Set_way_to_tell_cost] = useState("")
-  let [resident_number, Set_resident_number] = useState("")
-  let [period, Set_period] = useState("")
-  let [consumption, Set_consumption] = useState("")
-  let [cost_brutto, Set_cost_brutto] = useState("")
-  let [surface_area, Set_surface_area] = useState("")
-  let [panels_orientation, Set_panels_orientation] = useState("")
-  let [roof_type, Set_roof_type] = useState("")
-  let [roof_placement, Set_roof_placement] = useState("")
-  let [roof_angle, Set_roof_angle] = useState("")
-  let [panel_name, Set_panel_name] = useState("")
-  let [bmodify, Set_bmodify] = useState("")
-  let [panels_count, Set_panels_count] = useState("")
-  let [inwerter_type, Set_inwerter_type] = useState("")
-
+function Form({
+  user_type, Set_user_type, 
+  region, Set_region, 
+  way_to_tell_cost, Set_way_to_tell_cost,
+  resident_number, Set_resident_number,
+  period, Set_period,
+  consumption, Set_consumption,
+  cost_brutto, Set_cost_brutto,
+  surface_area, Set_surface_area,
+  panels_orientation, Set_panels_orientation,
+  roof_type, Set_roof_type,
+  roof_placement, Set_roof_placement,
+  roof_angle, Set_roof_angle,
+  panel_name, Set_panel_name,
+  bmodify, Set_bmodify,
+  panels_count, Set_panels_count,
+  inwerter_type, Set_inwerter_type,
+}) {
+  
   // Do rozszerzania kontekstu
   let [cost_type_context, Set_cost_type_context] = useState("")
   let [roof_placement_context, Set_roof_placement_context] = useState("")
@@ -66,10 +67,7 @@ function Form({user_type, Set_user_type}) {
       "gont bitumiczny"
     ]
 
-  let panel_name_list = [
-        "Solar1",
-        "Ultra volt v3",
-      ]
+  let panel_name_list = [...Array(901 - 400).keys()].map(i => i + 400)
 
   let inwerter_type_list = [
       "1,0 kW 1-fazowy",
@@ -270,21 +268,6 @@ function Form({user_type, Set_user_type}) {
       </tr>
       {modify_context}
     </table>
-    {user_type}
-    {region}
-    {way_to_tell_cost}
-    {resident_number}
-    {period}
-    {consumption}
-    {cost_brutto}
-    {surface_area}
-    {panels_orientation}
-    {roof_placement}
-    {roof_angle}
-    {panel_name}
-    {bmodify}
-    {panels_count}
-    {inwerter_type}
     </div>
   );
 }
