@@ -18,7 +18,7 @@ body {
   margin-top: 1%;
   margin-left: 2%;
   width: 45%;
-  height: 50%;
+  height: auto;
   position: absolute;
   margin-right: 50%;
   overflow-y: scroll;
@@ -55,7 +55,7 @@ body {
   margin-top: 1%;
   background-color:beige;
   width:43%;
-  height: 50%;
+  height: auto;
   margin-left: 52%;
   margin-right: 2%;
   z-index:1;
