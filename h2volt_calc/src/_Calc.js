@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
-import './NavBar.css'
-function NavBar({
+import Container from 'react-bootstrap/Container';
+import Card from 'react-bootstrap/Card';
+import Table from 'react-bootstrap/Table';
+
+function _Calc({
   user_type,
   region,
   way_to_tell_cost,
@@ -24,7 +27,7 @@ function NavBar({
   let [kWh_brutto_cost, Set_kWh_brutto_cost] = useState("")
   let [panels_force, Set_panels_force] = useState("")
 
-  //słowniki potrzebne do obliczeń
+  //słowniki
   let shining_sum_dict = {
     "Dolnośląskie": 1100,
     "Kujawsko-pomorskie": 1050,
@@ -50,7 +53,7 @@ function NavBar({
     "rok": 1
   }
 
-  //obliczanie rocznego zużyciai pochodnych (Średni roczny koszt energii, roczny koszt energii)
+  //obliczenia
   useEffect(()=>{
       if(way_to_tell_cost === "Liczba mieszkańców budynku")
       {
@@ -76,7 +79,6 @@ function NavBar({
             Set_kWh_brutto_cost(cost_brutto/consumption)
           else
             Set_kWh_brutto_cost("")
-
         }
         else
         {
@@ -98,123 +100,104 @@ function NavBar({
       if(cost_brutto >0)
       {
         if(panels_orientation === "wschód" || panels_orientation === "zachód")
-        {
           Set_panels_force(cost_brutto*12*2/1000)
-        }
         else if(panels_orientation === "")
-        {
           Set_panels_force("")
-        }
-        else{
+        else
           Set_panels_force(cost_brutto*12*2/800)
-        }
       }
       else
-      {
         Set_panels_force("0")
-      }
     }
     else if(period === "rok")
+    {
+      if(cost_brutto > 0)
       {
-        if(cost_brutto > 0)
-        {
-          if(panels_orientation === "wschód" || panels_orientation === "zachód")
-          {
-            Set_panels_force(cost_brutto*1.2/1000)
-          }
-          else if(panels_orientation === "")
-          {
-            Set_panels_force("")
-          }
-          else{
-            Set_panels_force(cost_brutto*1.2/800)
-          }
-        }
-        else
-        {
+        if(panels_orientation === "wschód" || panels_orientation === "zachód")
+          Set_panels_force(cost_brutto*1.2/1000)
+        else if(panels_orientation === "")
           Set_panels_force("")
-        }
+        else
+          Set_panels_force(cost_brutto*1.2/800)
+      }
+      else
+        Set_panels_force("")
     }
     else if(period === "kwartał")
+    {
+      if(cost_brutto > 0)
       {
-        if(cost_brutto > 0)
-        {
-          if(panels_orientation === "wschód" || panels_orientation === "zachód")
-          {
-            Set_panels_force(cost_brutto*3*2/1000)
-          }
-          else if(panels_orientation === "")
-          {
-            Set_panels_force("")
-          }
-          else{
-            Set_panels_force(cost_brutto*3*2/800)
-          }
-        }
-        else
-        {
+        if(panels_orientation === "wschód" || panels_orientation === "zachód")
+          Set_panels_force(cost_brutto*3*2/1000)
+        else if(panels_orientation === "")
           Set_panels_force("")
-        }
+        else
+          Set_panels_force(cost_brutto*3*2/800)
+      }
+      else
+        Set_panels_force("")
     }
     else
     {
       Set_panels_force("")
     }
-
   }, [period, cost_brutto, panels_orientation])
-  //1b
 
   return (
-    <div id='calc'>
-        <table>
-          <tr>
-            <td>
-              <b><p>Średnia suma energii słonecznej</p></b>
-              {region!=="" && <p>{shining_sum_dict[region]} kWh/m<sup>2</sup></p>}
-            </td>
-            <td>
-              <b><p>Konieczna ilość paneli</p></b>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <b><p>Moc szczytowa</p></b>
-            </td>
-            <td>
-              <b><p>Moc szacowana</p></b>
-              {panels_force!==""&&panels_force!==0&&<p>{panels_force} kWh</p>}
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <b><p>Konsumpcja energii</p></b>
-            </td>
-            <td>
-              <b><p>Roczne zużycie energii</p></b>
-              {year_consumption!==""&& year_consumption!==0&&<p>{year_consumption} kWh/m<sup>2</sup></p>}
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <b><p>Roczny koszt energii brutto</p></b>
-              {year_cost_brutto!=="" && year_cost_brutto!==0&&<p>{year_cost_brutto} zł</p>}
-            </td>
-            <td>
-              <b><p>Średni roczny koszt energii za kWh brutto</p></b>
-              {kWh_brutto_cost!==0&&kWh_brutto_cost!==""&&<p>{kWh_brutto_cost.toFixed(2)} zł</p>}
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <b><p>Roczna oszczędność i przychód ze sprzedaży nadwyżek</p></b>
-            </td>
-            <td>
-              <b><p>Okres zwrotu instalacji jeśli cena nie wzrośnie</p></b>
-            </td>
-          </tr>
-        </table>
-    </div>
+    <Container id="calc">
+      <Card className="shadow border-0 d-flex">
+        <Card.Header className="bg-primary text-white fw-bold">
+          Podsumowanie Kalkulacji
+        </Card.Header>
+        <Card.Body>
+          <Table striped bordered hover responsive className="align-middle">
+            <tbody>
+              <tr>
+                <td><b>Średnia suma energii słonecznej</b></td>
+                <td>{region!=="" && `${shining_sum_dict[region]} kWh/m²`}</td>
+              </tr>
+              <tr>
+                <td><b>Konieczna ilość paneli</b></td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td><b>Moc szczytowa</b></td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td><b>Moc szacowana</b></td>
+                <td>{panels_force!=="" && panels_force!==0 && `${panels_force} kWh`}</td>
+              </tr>
+              <tr>
+                <td><b>Konsumpcja energii</b></td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td><b>Roczne zużycie energii</b></td>
+                <td>{year_consumption!=="" && year_consumption!==0 && `${year_consumption} kWh/m²`}</td>
+              </tr>
+              <tr>
+                <td><b>Roczny koszt energii brutto</b></td>
+                <td>{year_cost_brutto!=="" && year_cost_brutto!==0 && `${year_cost_brutto} zł`}</td>
+              </tr>
+              <tr>
+                <td><b>Średni roczny koszt energii za kWh brutto</b></td>
+                <td>{kWh_brutto_cost!==0 && kWh_brutto_cost!=="" && `${kWh_brutto_cost.toFixed(2)} zł`}</td>
+              </tr>
+              <tr>
+                <td><b>Roczna oszczędność i przychód ze sprzedaży nadwyżek</b></td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td><b>Okres zwrotu instalacji</b></td>
+                <td>-</td>
+              </tr>
+            </tbody>
+          </Table>
+        </Card.Body>
+      </Card>
+    </Container>
   );
 }
 
-export default NavBar;
+export default _Calc;
