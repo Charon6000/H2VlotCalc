@@ -18,11 +18,13 @@ function NavBar({
   panels_count,
   inwerter_type,
 }) {
-
+  //wyniki obliczen
   let [year_consumption, Set_year_consumption] = useState("")
   let [year_cost_brutto, Set_year_cost_brutto] = useState("")
   let [kWh_brutto_cost, Set_kWh_brutto_cost] = useState("")
+  let [panels_force, Set_panels_force] = useState("")
 
+  //słowniki potrzebne do obliczeń
   let shining_sum_dict = {
     "Dolnośląskie": 1100,
     "Kujawsko-pomorskie": 1050,
@@ -48,6 +50,7 @@ function NavBar({
     "rok": 1
   }
 
+  //obliczanie rocznego zużyciai pochodnych (Średni roczny koszt energii, roczny koszt energii)
   useEffect(()=>{
       if(way_to_tell_cost === "Liczba mieszkańców budynku")
       {
@@ -89,6 +92,78 @@ function NavBar({
       }
   }, [way_to_tell_cost, resident_number, period, consumption, cost_brutto])
 
+  useEffect(()=>{
+    if(period === "miesiąc")
+    {
+      if(cost_brutto >0)
+      {
+        if(panels_orientation === "wschód" || panels_orientation === "zachód")
+        {
+          Set_panels_force(cost_brutto*12*2/1000)
+        }
+        else if(panels_orientation === "")
+        {
+          Set_panels_force("")
+        }
+        else{
+          Set_panels_force(cost_brutto*12*2/800)
+        }
+      }
+      else
+      {
+        Set_panels_force("0")
+      }
+    }
+    else if(period === "rok")
+      {
+        if(cost_brutto > 0)
+        {
+          if(panels_orientation === "wschód" || panels_orientation === "zachód")
+          {
+            Set_panels_force(cost_brutto*1.2/1000)
+          }
+          else if(panels_orientation === "")
+          {
+            Set_panels_force("")
+          }
+          else{
+            Set_panels_force(cost_brutto*1.2/800)
+          }
+        }
+        else
+        {
+          Set_panels_force("")
+        }
+    }
+    else if(period === "kwartał")
+      {
+        if(cost_brutto > 0)
+        {
+          if(panels_orientation === "wschód" || panels_orientation === "zachód")
+          {
+            Set_panels_force(cost_brutto*3*2/1000)
+          }
+          else if(panels_orientation === "")
+          {
+            Set_panels_force("")
+          }
+          else{
+            Set_panels_force(cost_brutto*3*2/800)
+          }
+        }
+        else
+        {
+          Set_panels_force("")
+        }
+    }
+    else
+    {
+      Set_panels_force("")
+    }
+
+  }, [period, cost_brutto, panels_orientation])
+  //1b
+
   return (
     <div id='calc'>
         <table>
@@ -107,6 +182,7 @@ function NavBar({
             </td>
             <td>
               <b><p>Moc szacowana</p></b>
+              {panels_force!==""&&panels_force!==0&&<p>{panels_force} kWh</p>}
             </td>
           </tr>
           <tr>
@@ -124,8 +200,8 @@ function NavBar({
               {year_cost_brutto!=="" && year_cost_brutto!==0&&<p>{year_cost_brutto} zł</p>}
             </td>
             <td>
-              <b><p>Średni roczny koszt energii brutto</p></b>
-              {kWh_brutto_cost!==0&&kWh_brutto_cost!==""&&<p>{kWh_brutto_cost} zł</p>}
+              <b><p>Średni roczny koszt energii za kWh brutto</p></b>
+              {kWh_brutto_cost!==0&&kWh_brutto_cost!==""&&<p>{kWh_brutto_cost.toFixed(2)} zł</p>}
             </td>
           </tr>
           <tr>

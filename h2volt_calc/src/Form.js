@@ -67,7 +67,7 @@ function Form({
       "gont bitumiczny"
     ]
 
-  let panel_name_list = [...Array(901 - 400).keys()].map(i => i + 400)
+  let panel_name_list = [...Array(950 - 400).keys()].map(i => i + 400)
 
   let inwerter_type_list = [
       "1,0 kW 1-fazowy",
