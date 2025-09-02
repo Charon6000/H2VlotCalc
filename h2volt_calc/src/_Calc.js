@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react'
-import Container from 'react-bootstrap/Container';
-import Card from 'react-bootstrap/Card';
-import Table from 'react-bootstrap/Table';
+import {Container, Card, Table, Button, Collapse} from 'react-bootstrap';
 
 function _Calc({
   user_type,
@@ -12,6 +10,7 @@ function _Calc({
   consumption,
   cost_brutto,
   surface_area,
+  surface_shadows,
   panels_orientation,
   roof_type,
   roof_placement,
@@ -26,6 +25,12 @@ function _Calc({
   let [year_cost_brutto, Set_year_cost_brutto] = useState("")
   let [kWh_brutto_cost, Set_kWh_brutto_cost] = useState("")
   let [panels_force, Set_panels_force] = useState("")
+  let [high_panels_force, Set_high_panels_force] = useState("")
+  let [one_panel_force, Set_one_panel_force] = useState("")
+  let [max_panels_count, Set_max_panels_count] = useState("")
+  let [roof_usable_area, Set_roof_usable_area] = useState("")
+  let [validation_offert, Set_validation_offert] = useState(false)
+
 
   //słowniki
   let shining_sum_dict = {
@@ -54,6 +59,9 @@ function _Calc({
   }
 
   //obliczenia
+  //Roczne zużycie
+  //Roczny koszt brutto
+  //kWh koszt brutto
   useEffect(()=>{
       if(way_to_tell_cost === "Liczba mieszkańców budynku")
       {
@@ -94,6 +102,7 @@ function _Calc({
       }
   }, [way_to_tell_cost, resident_number, period, consumption, cost_brutto])
 
+  //Szacowana moc paneli
   useEffect(()=>{
     if(period === "miesiąc")
     {
@@ -143,6 +152,57 @@ function _Calc({
     }
   }, [period, cost_brutto, panels_orientation])
 
+  //Użytkowa powierzchnia
+  useEffect(()=>{
+    if(surface_area !== "" && surface_shadows)
+    {
+      Set_roof_usable_area(Math.floor(surface_area*0.7*0.8))
+    }
+    else if(surface_area !== "" && !surface_shadows)
+    {
+        Set_roof_usable_area(Math.floor(surface_area*0.7))
+    }
+    else
+      Set_roof_usable_area("")
+
+  }, [surface_area, surface_shadows])
+
+  //Szczytowa moc paneli
+  useEffect(()=>{
+    if(roof_usable_area>0)
+    {
+      Set_high_panels_force(roof_usable_area*230)
+    }
+    else{
+      Set_high_panels_force("")
+    }
+  }, [roof_usable_area])
+
+  //max liczba paneli
+  useEffect(()=>{
+    if(high_panels_force>0 && panel_name > 0)
+    {
+      Set_max_panels_count(Math.floor(high_panels_force/panel_name))
+    }
+    else{
+      Set_max_panels_count("")
+    }
+  }, [high_panels_force, panel_name])
+
+  //moc pojedynczego panelu
+  useEffect(()=>{
+    if(year_consumption>0 && panels_force>0 && panels_orientation !="")
+    {
+      if(panels_orientation === "zachód" || panels_orientation ==="wschód")
+        Set_one_panel_force((year_consumption/panels_force)*0.7)
+      else
+        Set_one_panel_force(year_consumption/panels_force)
+    }
+    else
+      Set_one_panel_force("")
+
+  }, [year_consumption, panels_force, panels_orientation])
+
   return (
     <Container id="calc">
       <Card className="shadow border-0 d-flex">
@@ -157,35 +217,47 @@ function _Calc({
                 <td>{region!=="" && `${shining_sum_dict[region]} kWh/m²`}</td>
               </tr>
               <tr>
-                <td><b>Konieczna ilość paneli</b></td>
-                <td>-</td>
+                <td><b>Maksymalna ilość paneli</b></td>
+                <td>{max_panels_count!=="" && max_panels_count>0 && `${max_panels_count} paneli`}</td>
               </tr>
               <tr>
                 <td><b>Moc szczytowa</b></td>
-                <td>-</td>
+                <td>{high_panels_force!=="" && high_panels_force>0 && `${high_panels_force} Wh`}</td>
               </tr>
               <tr>
                 <td><b>Moc szacowana</b></td>
-                <td>{panels_force!=="" && panels_force!==0 && `${panels_force} kWh`}</td>
+                <td>{panels_force!=="" && panels_force>0 && `${panels_force} kWh`}</td>
               </tr>
               <tr>
-                <td><b>Konsumpcja energii</b></td>
-                <td>-</td>
+                <td><b>Moc pojedynczego panelu</b></td>
+                <td>{one_panel_force!=="" && one_panel_force>0 && `${one_panel_force} kWh`}</td>
+              </tr>
+              <tr>
+                <td><b>Powierzchnia uzytkowa dachu</b></td>
+                <td>{roof_usable_area!=="" && roof_usable_area>0 && `${roof_usable_area.toFixed(0)} m²`}</td>
               </tr>
               <tr>
                 <td><b>Roczne zużycie energii</b></td>
-                <td>{year_consumption!=="" && year_consumption!==0 && `${year_consumption} kWh/m²`}</td>
+                <td>{year_consumption!=="" && year_consumption>0 && `${year_consumption} kWh/m²`}</td>
               </tr>
               <tr>
                 <td><b>Roczny koszt energii brutto</b></td>
-                <td>{year_cost_brutto!=="" && year_cost_brutto!==0 && `${year_cost_brutto} zł`}</td>
+                <td>{year_cost_brutto!=="" && year_cost_brutto>0 && `${year_cost_brutto} zł`}</td>
               </tr>
               <tr>
                 <td><b>Średni roczny koszt energii za kWh brutto</b></td>
-                <td>{kWh_brutto_cost!==0 && kWh_brutto_cost!=="" && `${kWh_brutto_cost.toFixed(2)} zł`}</td>
+                <td>{kWh_brutto_cost>0 && kWh_brutto_cost!=="" && `${kWh_brutto_cost.toFixed(2)} zł`}</td>
               </tr>
               <tr>
                 <td><b>Roczna oszczędność i przychód ze sprzedaży nadwyżek</b></td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td><b>Koszt pojedynczego panelu</b></td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td><b>Koszt całej inwestycji</b></td>
                 <td>-</td>
               </tr>
               <tr>
@@ -195,6 +267,12 @@ function _Calc({
             </tbody>
           </Table>
         </Card.Body>
+      <Button onClick={()=>Set_validation_offert(!validation_offert)} type='button' className='btn btn-danger btn-lg'>Stwórz ofertę</Button>
+        <Collapse in={validation_offert}>
+          <div id="example-collapse-text" style={{textAlign:'center', margin:'20px'}}>
+            <p>Najpierw wypełnij formularz</p>
+          </div>
+        </Collapse>
       </Card>
     </Container>
   );

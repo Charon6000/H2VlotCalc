@@ -11,6 +11,7 @@ function _Form({
   consumption, Set_consumption,
   cost_brutto, Set_cost_brutto,
   surface_area, Set_surface_area,
+  surface_shadows, Set_surface_shadows,
   panels_orientation, Set_panels_orientation,
   roof_type, Set_roof_type,
   roof_placement, Set_roof_placement,
@@ -219,6 +220,12 @@ function _Form({
             <Form.Label>Powierzchnia [m²]</Form.Label>
             <Form.Control type="number" onChange={(e) => Set_surface_area(e.target.value)} />
           </Form.Group>
+          <br/>
+          <div className="form-check form-switch">
+            <label className="form-check-label" htmlFor="flexSwitchCheckChecked">Czy wystepują zacienienia?</label>
+            <input className="form-check-input" type="checkbox" id="flexSwitchCheckChecked" onChange={()=>Set_surface_shadows(!surface_shadows)}/>
+          </div>
+          <br/>
           <Form.Group className="mb-3">
             <Form.Label>Orientacja paneli</Form.Label>
             <Form.Select onChange={(e) => Set_panels_orientation(e.target.value)}>

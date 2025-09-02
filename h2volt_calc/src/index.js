@@ -4,6 +4,7 @@ import reportWebVitals from './reportWebVitals';
 import _Form from './_Form';
 import _Calc from './_Calc';
 import { useState } from 'react';
+import { ProgressBar } from 'react-bootstrap'
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 function App() { 
@@ -15,6 +16,7 @@ function App() {
   let [consumption, Set_consumption] = useState("");
   let [cost_brutto, Set_cost_brutto] = useState("");
   let [surface_area, Set_surface_area] = useState("");
+  let [surface_shadows, Set_surface_shadows] = useState(false);
   let [panels_orientation, Set_panels_orientation] = useState("");
   let [roof_type, Set_roof_type] = useState("");
   let [roof_placement, Set_roof_placement] = useState("");
@@ -23,12 +25,14 @@ function App() {
   let [bmodify, Set_bmodify] = useState("");
   let [panels_count, Set_panels_count] = useState("");
   let [inwerter_type, Set_inwerter_type] = useState("");
+  let [progress, Set_progress] = useState(50);
 
   return (
     <div className="container py-5 min-vh-100">
   <div className="text-center mb-5">
     <h1 className="fw-bold text-primary">Kalkulator Fotowoltaiki</h1>
     <p className="text-muted">Wprowadź dane i sprawdź oszczędności</p>
+      <ProgressBar now={progress} label={`${progress}%`} style={{height:'30px', fontSize:'20px'}}/>
   </div>
 
   <div className="row g-4 h-100">
@@ -43,6 +47,7 @@ function App() {
           consumption={consumption}
           cost_brutto={cost_brutto}
           surface_area={surface_area}
+          surface_shadows={surface_shadows}
           panels_orientation={panels_orientation}
           roof_type={roof_type}
           roof_placement={roof_placement}
@@ -61,6 +66,7 @@ function App() {
           way_to_tell_cost={way_to_tell_cost} 
           roof_placement={roof_placement}
           bmodify={bmodify}
+          surface_shadows={surface_shadows}
           Set_user_type={Set_user_type}
           Set_region={Set_region}
           Set_way_to_tell_cost={Set_way_to_tell_cost}
@@ -69,6 +75,7 @@ function App() {
           Set_consumption={Set_consumption}
           Set_cost_brutto={Set_cost_brutto}
           Set_surface_area={Set_surface_area}
+          Set_surface_shadows={Set_surface_shadows}
           Set_panels_orientation={Set_panels_orientation}
           Set_roof_type={Set_roof_type}
           Set_roof_placement={Set_roof_placement}
