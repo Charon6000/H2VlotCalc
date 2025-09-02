@@ -230,7 +230,7 @@ function _Calc({
               </tr>
               <tr>
                 <td><b>Moc pojedynczego panelu</b></td>
-                <td>{one_panel_force!=="" && one_panel_force>0 && `${one_panel_force} kWh`}</td>
+                <td>{one_panel_force!=="" && one_panel_force>0 && `${one_panel_force.toFixed(1)} kWh`}</td>
               </tr>
               <tr>
                 <td><b>Powierzchnia uzytkowa dachu</b></td>
@@ -238,7 +238,7 @@ function _Calc({
               </tr>
               <tr>
                 <td><b>Roczne zużycie energii</b></td>
-                <td>{year_consumption!=="" && year_consumption>0 && `${year_consumption} kWh/m²`}</td>
+                <td>{year_consumption!=="" && year_consumption>0 && `${year_consumption} kWh`}</td>
               </tr>
               <tr>
                 <td><b>Roczny koszt energii brutto</b></td>
