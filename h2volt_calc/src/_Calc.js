@@ -191,7 +191,7 @@ function _Calc({
 
   //moc pojedynczego panelu
   useEffect(()=>{
-    if(year_consumption>0 && panels_force>0 && panels_orientation !="")
+    if(year_consumption>0 && panels_force>0 && panels_orientation !=="")
     {
       if(panels_orientation === "zachód" || panels_orientation ==="wschód")
         Set_one_panel_force((year_consumption/panels_force)*0.7)
@@ -229,7 +229,7 @@ function _Calc({
                 <td>{panels_force!=="" && panels_force>0 && `${panels_force} kWh`}</td>
               </tr>
               <tr>
-                <td><b>Moc pojedynczego panelu</b></td>
+                <td><b>Moc fotowoltaiki</b></td>
                 <td>{one_panel_force!=="" && one_panel_force>0 && `${one_panel_force.toFixed(1)} kWh`}</td>
               </tr>
               <tr>
@@ -268,12 +268,12 @@ function _Calc({
           </Table>
         </Card.Body>
       <Button onClick={()=>Set_validation_offert(!validation_offert)} type='button' className='btn btn-danger btn-lg'>Stwórz ofertę</Button>
-        <Collapse in={validation_offert}>
+      </Card>
+      <Collapse in={validation_offert}>
           <div id="example-collapse-text" style={{textAlign:'center', margin:'20px'}}>
             <p>Najpierw wypełnij formularz</p>
           </div>
-        </Collapse>
-      </Card>
+      </Collapse>
     </Container>
   );
 }
