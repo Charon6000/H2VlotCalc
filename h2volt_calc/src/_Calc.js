@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import {Container, Card, Table, Button, Collapse} from 'react-bootstrap';
-
+import confetti from "canvas-confetti";
 function _Calc({
   user_type,
   region,
@@ -19,6 +19,7 @@ function _Calc({
   bmodify,
   panels_count,
   inwerter_type,
+  progress,
 }) {
   //wyniki obliczen
   let [year_consumption, Set_year_consumption] = useState("")
@@ -31,7 +32,34 @@ function _Calc({
   let [roof_usable_area, Set_roof_usable_area] = useState("")
   let [validation_offert, Set_validation_offert] = useState(false)
 
+  const fireworks = ()=>{
+    if(progress === 100)
+    {
+      const colors = ["#a786ff", "#fd8bbc", "#eca184", "#f8deb1"];
+      confetti({
+          particleCount: 400,
+          angle: 60,
+          spread: 100,
+          startVelocity: 70,
+          origin: { x: 0, y: 0.9 },
+          colors: colors,
+        });
 
+        confetti({
+          particleCount: 400,
+          angle: 120,
+          spread: 100,
+          startVelocity: 70,
+          origin: { x: 1, y: 0.9 },
+          colors: colors,
+        });
+    }
+    else
+    {
+      Set_validation_offert(!validation_offert); 
+    }
+    
+  }
   //słowniki
   let shining_sum_dict = {
     "Dolnośląskie": 1100,
@@ -267,7 +295,7 @@ function _Calc({
             </tbody>
           </Table>
         </Card.Body>
-      <Button onClick={()=>Set_validation_offert(!validation_offert)} type='button' className='btn btn-danger btn-lg'>Stwórz ofertę</Button>
+      <Button onClick={()=>fireworks()} type='button' className='btn btn-danger btn-lg'>Stwórz ofertę</Button>
       </Card>
       <Collapse in={validation_offert}>
           <div id="example-collapse-text" style={{textAlign:'center', margin:'20px'}}>

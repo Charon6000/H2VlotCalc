@@ -56,6 +56,7 @@ function App() {
           bmodify={bmodify}
           panels_count={panels_count}
           inwerter_type={inwerter_type}
+          progress={progress}
         />
       </div>
     </div>
