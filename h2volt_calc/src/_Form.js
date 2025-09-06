@@ -20,6 +20,7 @@ function _Form({
   bmodify, Set_bmodify,
   panels_count, Set_panels_count,
   inwerter_type, Set_inwerter_type,
+  progress, Set_progress,
 }) {
   
   // Do rozszerzania kontekstu
@@ -87,6 +88,9 @@ function _Form({
     Set_cost_type_context("")
     if(way_to_tell_cost === "Liczba mieszkańców budynku")
       {
+        Set_period("")
+        Set_consumption(0)
+        Set_cost_brutto(0)
         Set_cost_type_context(
           <Form.Group>
             <Form.Label>Liczba mieszkańców budynku</Form.Label>
@@ -98,6 +102,7 @@ function _Form({
       }
       else if(way_to_tell_cost === "Rachunek za energię elektryczną")
       {
+        Set_resident_number(0)
         Set_cost_type_context([
           (<Form.Group>
             <Form.Label>Okres jaki pokrywa rachunek za energię</Form.Label>
@@ -120,8 +125,18 @@ function _Form({
             )
           ])
       }
+      else
+      {
+        Set_cost_type_context("")
+        Set_resident_number(0)
+        Set_period("")
+        Set_consumption(0)
+        Set_cost_brutto(0)
+
+      }
   }, [way_to_tell_cost])
 
+  //info o dachu
   useEffect(()=>{
     Set_roof_placement_context("")
     if(roof_placement === "dach pochyły")
@@ -148,8 +163,14 @@ function _Form({
         </Form.Group>),
       ])
     }
+    else{
+      Set_roof_placement_context("")
+      Set_roof_angle("")
+      Set_roof_type("")
+    }
   }, [roof_placement])
 
+  //Modyfikacje przez użytkownika
   useEffect(()=>{
     if(bmodify === "Tak")
     {
@@ -171,12 +192,95 @@ function _Form({
     }
     else{
       Set_modify_context("")
+      Set_panels_count("")
+      Set_inwerter_type("")
     }
   }, [bmodify])
+
+  //progressbar
+  useEffect(()=>{
+    let list =[
+    user_type,
+    region,
+    way_to_tell_cost,
+    resident_number,
+    period,
+    consumption,
+    cost_brutto,
+    surface_area,
+    panels_orientation,
+    roof_placement,
+    roof_angle,
+    roof_type,
+    panel_name,
+    bmodify,
+    panels_count,
+    inwerter_type
+  ]
+    let length = list.length
+    if(way_to_tell_cost === "Rachunek za energię elektryczną")
+    {
+      length -=1
+    }
+    else if(way_to_tell_cost === "Liczba mieszkańców budynku")
+    {
+      length -=3
+    }
+
+    if(roof_placement !== "dach pochyły")
+    {
+      length -=2
+    }
+
+    if(bmodify === "Nie")
+    {
+      length -=2
+    }
+
+    let point_value = Math.ceil(100/length)
+    let progress_number = 0
+    console.log(list)
+    console.log(length)
+
+    for(let i = 0; i<list.length;i++)
+    {
+      if(list[i] !== "" && list[i] !== 0)
+        progress_number++
+    }
+    console.log(point_value)
+    console.log(progress_number)
+
+    let result = progress_number*point_value
+
+    if(result > 100)
+      Set_progress(100)
+    else
+      Set_progress(result)
+
+    
+  },[
+    user_type,
+    region,
+    way_to_tell_cost,
+    resident_number,
+    period,
+    consumption,
+    cost_brutto,
+    surface_area,
+    panels_orientation,
+    roof_placement,
+    roof_angle,
+    roof_type,
+    panel_name,
+    bmodify,
+    panels_count,
+    inwerter_type
+  ])
 
   // zwracanie pełnego formularza
     return (
     <Card className="shadow border-0">
+    {}
       <Card.Header className="bg-success text-white fw-bold">
         Formularz konfiguracji
       </Card.Header>

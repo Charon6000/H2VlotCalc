@@ -22,10 +22,10 @@ function App() {
   let [roof_placement, Set_roof_placement] = useState("");
   let [roof_angle, Set_roof_angle] = useState("");
   let [panel_name, Set_panel_name] = useState("");
-  let [bmodify, Set_bmodify] = useState("");
+  let [bmodify, Set_bmodify] = useState("Nie");
   let [panels_count, Set_panels_count] = useState("");
   let [inwerter_type, Set_inwerter_type] = useState("");
-  let [progress, Set_progress] = useState(50);
+  let [progress, Set_progress] = useState(0);
 
   return (
     <div className="container py-5 min-vh-100">
@@ -63,10 +63,25 @@ function App() {
     <div className="col-md-6 d-flex">
       <div className="card shadow-lg border-0 w-100 h-100 overflow-auto">
         <_Form
-          way_to_tell_cost={way_to_tell_cost} 
-          roof_placement={roof_placement}
-          bmodify={bmodify}
+          user_type={user_type}
+          region={region}
+          way_to_tell_cost={way_to_tell_cost}
+          resident_number={resident_number}
+          period={period}
+          consumption={consumption}
+          cost_brutto={cost_brutto}
+          surface_area={surface_area}
           surface_shadows={surface_shadows}
+          panels_orientation={panels_orientation}
+          roof_type={roof_type}
+          roof_placement={roof_placement}
+          roof_angle={roof_angle}
+          panel_name={panel_name}
+          bmodify={bmodify}
+          panels_count={panels_count}
+          inwerter_type={inwerter_type}
+          progress={progress}
+          Set_progress={Set_progress}
           Set_user_type={Set_user_type}
           Set_region={Set_region}
           Set_way_to_tell_cost={Set_way_to_tell_cost}
